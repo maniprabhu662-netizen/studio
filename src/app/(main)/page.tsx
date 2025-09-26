@@ -16,32 +16,11 @@ import {
   import { Badge } from '@/components/ui/badge';
   import { transactions, appointments } from '@/lib/data';
   import { DollarSign, CreditCard, Wallet, Calendar as CalendarIcon } from 'lucide-react';
-  import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
-  import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+  import { FinancialOverviewChart } from './components/financial-overview-chart';
   import { format } from 'date-fns';
 
   const formatCurrency = (amount: number) =>
     new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
-
-  const chartData = [
-    { month: 'January', revenue: 1860, expenses: 800 },
-    { month: 'February', revenue: 3050, expenses: 1200 },
-    { month: 'March', revenue: 2370, expenses: 900 },
-    { month: 'April', revenue: 730, expenses: 540 },
-    { month: 'May', revenue: 2090, expenses: 1100 },
-    { month: 'June', revenue: 2140, expenses: 1300 },
-  ];
-  
-  const chartConfig = {
-    revenue: {
-      label: 'Revenue',
-      color: 'hsl(var(--chart-2))',
-    },
-    expenses: {
-      label: 'Expenses',
-      color: 'hsl(var(--chart-5))',
-    },
-  } satisfies ChartConfig;
   
 
   export default function DashboardPage() {
@@ -96,21 +75,7 @@ import {
                  <CardDescription>Revenue and expenses over the last 6 months.</CardDescription>
               </CardHeader>
               <CardContent>
-                 <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-                  <BarChart accessibilityLayer data={chartData}>
-                    <CartesianGrid vertical={false} />
-                    <XAxis
-                      dataKey="month"
-                      tickLine={false}
-                      tickMargin={10}
-                      axisLine={false}
-                    />
-                     <YAxis tickFormatter={(value) => `$${value/1000}k`} />
-                    <ChartTooltip content={<ChartTooltipContent />} />
-                    <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
-                    <Bar dataKey="expenses" fill="var(--color-expenses)" radius={4} />
-                  </BarChart>
-                </ChartContainer>
+                 <FinancialOverviewChart />
               </CardContent>
             </Card>
             <Card>
