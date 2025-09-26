@@ -1,49 +1,48 @@
 'use client';
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import * as React from 'react';
+import { Pie, PieChart, Cell, Tooltip } from 'recharts';
 import {
   ChartContainer,
-  ChartTooltip,
   ChartTooltipContent,
-  type ChartConfig,
 } from '@/components/ui/chart';
+import { transactions } from '@/lib/data';
 
-const chartData = [
-  { month: 'January', revenue: 1860, expenses: 800 },
-  { month: 'February', revenue: 3050, expenses: 1200 },
-  { month: 'March', revenue: 2370, expenses: 900 },
-  { month: 'April', revenue: 730, expenses: 540 },
-  { month: 'May', revenue: 2090, expenses: 1100 },
-  { month: 'June', revenue: 2140, expenses: 1300 },
-];
+const expenseData = transactions
+    .filter(t => t.type === 'expense')
+    .reduce((acc, t) => {
+        const existing = acc.find(item => item.name === t.category);
+        if (existing) {
+            existing.value += t.amount;
+        } else {
+            acc.push({ name: t.category, value: t.amount });
+        }
+        return acc;
+    }, [] as { name: string; value: number }[]);
 
-const chartConfig = {
-  revenue: {
-    label: 'Revenue',
-    color: 'hsl(var(--chart-2))',
-  },
-  expenses: {
-    label: 'Expenses',
-    color: 'hsl(var(--chart-5))',
-  },
-} satisfies ChartConfig;
+
+const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#AF19FF'];
 
 export function FinancialOverviewChart() {
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-      <BarChart accessibilityLayer data={chartData}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          tickMargin={10}
-          axisLine={false}
-        />
-        <YAxis tickFormatter={(value) => `$${value / 1000}k`} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
-        <Bar dataKey="expenses" fill="var(--color-expenses)" radius={4} />
-      </BarChart>
+    <ChartContainer config={{}} className="min-h-[200px] w-full aspect-square">
+        <PieChart>
+            <Tooltip content={<ChartTooltipContent />} />
+            <Pie
+                data={expenseData}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                outerRadius={80}
+                fill="#8884d8"
+                dataKey="value"
+                nameKey="name"
+            >
+                {expenseData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+            </Pie>
+        </PieChart>
     </ChartContainer>
   );
 }

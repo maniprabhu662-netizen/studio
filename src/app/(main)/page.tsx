@@ -71,8 +71,8 @@ import {
           <div className="grid gap-4 md:grid-cols-2">
              <Card>
               <CardHeader>
-                <CardTitle>Financial Overview</CardTitle>
-                 <CardDescription>Revenue and expenses over the last 6 months.</CardDescription>
+                <CardTitle>Expense Breakdown</CardTitle>
+                 <CardDescription>A look at your expenses by category.</CardDescription>
               </CardHeader>
               <CardContent>
                  <FinancialOverviewChart />
