@@ -17,7 +17,7 @@ export const transactions: Transaction[] = [
 export const appointments: Appointment[] = [
     { 
         id: 'A1', 
-        title: 'Project Kickoff with Acme Inc.', 
+        title: 'Timekeppers', 
         date: new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().split('T')[0], 
         time: '10:00 AM',
         details: 'Initial meeting to discuss project scope, deliverables, and timeline for the new marketing campaign. Attendees: John Doe (BizCentral), Jane Smith (Acme Inc.). Agenda: Introductions, project overview, Q&A.'
